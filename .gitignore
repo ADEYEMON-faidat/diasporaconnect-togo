@@ -1,0 +1,16 @@
+# Données personnelles et base (NE JAMAIS publier)
+diaspora.db
+chroma_db/
+*.csv
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Divers
+.DS_Store
+
+#ignorer
+~$*
