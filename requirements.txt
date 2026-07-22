@@ -1,0 +1,25 @@
+# Interface
+streamlit
+
+# RAG & agents
+langchain
+langchain-community
+langchain-core
+langchain-ollama
+langchain-chroma
+langgraph
+
+# Base vectorielle & embedding
+chromadb
+sentence-transformers
+
+# Données
+pandas
+beautifulsoup4
+requests
+
+# Base de données & sécurité
+bcrypt
+
+# Configuration (optionnel)
+python-dotenv
