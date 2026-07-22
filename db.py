@@ -1,8 +1,8 @@
-# ============================================================
+# =
 # DiasporaConnect Togo — Base de données locale (SQLite)
 # Authentification + historisation + statistiques
 # pip install bcrypt
-# ============================================================
+# =
 
 import sqlite3
 import os
@@ -13,7 +13,7 @@ from datetime import datetime
 DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "diaspora.db")
 
 
-# ── CONNEXION ─────────────────────────────────────────────────
+# ── CONNEXION 
 def get_conn():
     # Une connexion neuve par opération = pas de souci de threads avec Streamlit
     conn = sqlite3.connect(DB_PATH, check_same_thread=False)
@@ -21,7 +21,7 @@ def get_conn():
     return conn
 
 
-# ── CRÉATION DES TABLES ───────────────────────────────────────
+# ── CRÉATION DES TABLES
 def init_db():
     conn = get_conn()
     conn.executescript("""
@@ -48,7 +48,7 @@ def init_db():
     conn.close()
 
 
-# ── MOTS DE PASSE (jamais en clair !) ────────────────────────
+# ── MOTS DE PASSE (jamais en clair !) 
 def hash_pw(pw: str) -> str:
     return bcrypt.hashpw(pw.encode("utf-8"), bcrypt.gensalt()).decode("utf-8")
 
@@ -59,7 +59,7 @@ def verify_pw(pw: str, h: str) -> bool:
         return False
 
 
-# ── UTILISATEURS ──────────────────────────────────────────────
+# ── UTILISATEURS 
 def create_user(username: str, password: str, nom: str = "", pays: str = ""):
     """Retourne (True, user_id) si créé, sinon (False, message d'erreur)."""
     username = username.strip()
@@ -97,7 +97,7 @@ def authenticate(username: str, password: str):
     return None
 
 
-# ── HISTORISATION ─────────────────────────────────────────────
+# ── HISTORISATION 
 def save_message(user_id: int, question: str, reponse: str,
                  categorie: str = "", sources=None):
     conn = get_conn()
@@ -134,7 +134,7 @@ def get_history(user_id: int, limit: int = 200):
     return messages
 
 
-# ── STATISTIQUES ──────────────────────────────────────────────
+# ── STATISTIQUES 
 def count_messages() -> int:
     conn = get_conn()
     n = conn.execute("SELECT COUNT(*) FROM messages").fetchone()[0]

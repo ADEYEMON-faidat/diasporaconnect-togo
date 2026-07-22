@@ -1,9 +1,7 @@
-# ============================================================
+# =
 # DiasporaConnect Togo — Scraper amélioré
 # Auteur : Projet Tuteuré Master 1 IA & Big Data
-# ============================================================
-# pip install requests beautifulsoup4
-# ============================================================
+# =
 
 import requests
 from bs4 import BeautifulSoup
@@ -11,7 +9,7 @@ import csv
 import time
 from datetime import date
 
-# ── CONFIGURATION ────────────────────────────────────────────
+# ── CONFIGURATION 
 URLS = [
     "https://ambatogoabudhabi.com/",
     "https://embassyoftogousa.com/",
@@ -25,7 +23,7 @@ OUTPUT_CSV = "ambassades_togo.csv"
 BALISES_A_IGNORER = ['script', 'style', 'nav', 'footer',
                      'header', 'aside', 'noscript', 'iframe']
 
-# ── FONCTION DE NETTOYAGE ─────────────────────────────────────
+# ── FONCTION DE NETTOYAGE 
 def extraire_texte_propre(soup: BeautifulSoup) -> str:
     """
     Extrait uniquement le texte utile (corps de la page),
@@ -67,7 +65,7 @@ def identifier_pays(url: str) -> str:
     return "Autre"
 
 
-# ── SCRAPING ──────────────────────────────────────────────────
+# ── SCRAPING 
 results = []
 
 headers = {
@@ -96,9 +94,9 @@ for url in URLS:
     nb_chars    = len(texte_propre)
 
     if nb_chars < 100:
-        print(f"  ⚠ Contenu trop court ({nb_chars} chars) — page peut-être protégée")
+        print(f"   Contenu trop court ({nb_chars} chars) — page peut-être protégée")
     else:
-        print(f"  ✓ Extrait : {nb_chars} caractères")
+        print(f"   Extrait : {nb_chars} caractères")
 
     results.append({
         "Source"      : url,
@@ -111,7 +109,7 @@ for url in URLS:
 
     time.sleep(2)  # pause entre les requêtes
 
-# ── EXPORT CSV ────────────────────────────────────────────────
+# ── EXPORT CSV 
 fieldnames = ["Source", "Pays", "Procedure", "Details", "Date_collecte", "Nb_chars"]
 
 with open(OUTPUT_CSV, "w", newline="", encoding="utf-8-sig") as f:
@@ -120,8 +118,8 @@ with open(OUTPUT_CSV, "w", newline="", encoding="utf-8-sig") as f:
     writer.writerows(results)
 
 print(f"\n{'='*50}")
-print(f"✓ Scraping terminé — {len(results)} ambassades scrapées")
-print(f"✓ Fichier sauvegardé : {OUTPUT_CSV}")
+print(f" Scraping terminé — {len(results)} ambassades scrapées")
+print(f" Fichier sauvegardé : {OUTPUT_CSV}")
 print(f"{'='*50}")
 for r in results:
     print(f"  • {r['Pays']:25s} → {r['Nb_chars']:6d} caractères")

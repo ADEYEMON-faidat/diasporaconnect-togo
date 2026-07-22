@@ -1,11 +1,11 @@
-# ============================================================
+# =
 # DiasporaConnect Togo — Interface Streamlit v4
 # + Authentification (bcrypt/SQLite)
 # + Historisation des conversations par utilisateur
 # + Page Statistiques (questions fréquentes)
 # pip install streamlit langchain-ollama langchain-chroma sentence-transformers bcrypt
 # Lancer : streamlit run app_streamlit.py
-# ============================================================
+# =
 
 import streamlit as st
 from chromadb.utils import embedding_functions
@@ -35,7 +35,7 @@ try:
 except ImportError:
     from langchain.embeddings.base import Embeddings
 
-# ── CONFIGURATION ─────────────────────────────────────────────
+# ── CONFIGURATION 
 CHROMA_DIR      = r"c:\Users\fadeyemon\Desktop\Cours Data\chroma_db"
 COLLECTION_NAME = "ambassades_togo"
 OLLAMA_MODEL    = "mistral"
@@ -44,7 +44,7 @@ TOP_K           = 3
 
 db.init_db()  # crée les tables si besoin (au premier lancement)
 
-# ── LOGO PIE ──────────────────────────────────────────────────
+# ── LOGO PIE 
 LOGO_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "logo_pie.png")
 LOGO_OK   = os.path.exists(LOGO_PATH)
 AVATAR_BOT = LOGO_PATH if LOGO_OK else "🐦"
@@ -63,7 +63,7 @@ def logo_img(size: int) -> str:
                 f'vertical-align:middle;">')
     return "🐦"
 
-# ── PAGE ──────────────────────────────────────────────────────
+# ── PAGE 
 st.set_page_config(
     page_title="DiasporaConnect Togo",
     page_icon="🇹🇬",
@@ -71,7 +71,7 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-# ── STYLE ─────────────────────────────────────────────────────
+# ── STYLE
 st.markdown("""
 <style>
     .stApp { background: #F6F7F9; }
@@ -131,7 +131,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 
-# ── EMBEDDING / RAG ───────────────────────────────────────────
+# ── EMBEDDING / RAG 
 @st.cache_resource(show_spinner=False)
 def get_embedding_fn():
     return embedding_functions.SentenceTransformerEmbeddingFunction(
@@ -202,9 +202,9 @@ def tags_sources(sources):
         st.markdown(tags, unsafe_allow_html=True)
 
 
-# ══════════════════════════════════════════════════════════════
+# ═
 # PORTE D'ENTRÉE : AUTHENTIFICATION
-# ══════════════════════════════════════════════════════════════
+# ═
 def page_authentification():
     st.markdown(
         f'<div class="auth-head">{logo_img(56)}'
@@ -247,9 +247,9 @@ if "messages" not in st.session_state:
     st.session_state["messages"] = db.get_history(user["id"])
 
 
-# ══════════════════════════════════════════════════════════════
+# ═
 # SIDEBAR (utilisateur connecté)
-# ══════════════════════════════════════════════════════════════
+# ═
 with st.sidebar:
     st.markdown(
         f'<div class="side-logo">{logo_img(40)}'
@@ -290,9 +290,9 @@ with st.sidebar:
         st.rerun()
 
 
-# ══════════════════════════════════════════════════════════════
+# ═
 # PAGE 2 : STATISTIQUES
-# ══════════════════════════════════════════════════════════════
+# ═
 if menu == "📊 Statistiques":
     st.markdown(
         f'<div class="topbar">{logo_img(34)}'
@@ -322,9 +322,9 @@ if menu == "📊 Statistiques":
     st.stop()
 
 
-# ══════════════════════════════════════════════════════════════
+# ═
 # PAGE 1 : ASSISTANT
-# ══════════════════════════════════════════════════════════════
+# ═
 with st.spinner("Initialisation du système…"):
     retriever, llm, nb_chunks, statut = load_rag()
 
@@ -335,7 +335,7 @@ st.markdown(
     unsafe_allow_html=True)
 
 if statut != "ok":
-    st.warning(f"⚠️ {statut}")
+    st.warning(f" {statut}")
 
 # Historique
 for msg in st.session_state["messages"]:
@@ -369,7 +369,7 @@ if question:
     categorie = ""
     with st.chat_message("assistant", avatar=AVATAR_BOT):
         if retriever is None:
-            reponse, sources = "❌ Système RAG non initialisé. Lance d'abord pipeline_v3.py.", []
+            reponse, sources = " Système RAG non initialisé. Lance d'abord pipeline_v3.py.", []
             st.error(reponse)
         else:
             # 1) Recherche dans le corpus
@@ -392,7 +392,7 @@ if question:
                 reponse = st.write_stream(flux())
             except Exception as e:
                 placeholder.empty()
-                reponse = f"❌ Erreur : {e}\n\nVérifie qu'Ollama tourne : `ollama serve`"
+                reponse = f" Erreur : {e}\n\nVérifie qu'Ollama tourne : `ollama serve`"
                 st.error(reponse)
                 sources = []
             tags_sources(sources)

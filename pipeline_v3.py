@@ -1,7 +1,7 @@
-# ============================================================
+# =
 # DiasporaConnect Togo — Pipeline RAG v3 FINAL
 # Chemins absolus + embedding cohérent avec rag_chain.py
-# ============================================================
+# =
 
 import pandas as pd
 import chromadb
@@ -11,7 +11,7 @@ import uuid
 from datetime import date
 from collections import Counter
 
-# ── CHEMINS ABSOLUS ───────────────────────────────────────────
+# ── CHEMINS ABSOLUS
 CSV_INPUT  = r"c:\Users\fadeyemon\Desktop\Cours Data\ambassades_togo.csv"
 CSV_OUTPUT = r"c:\Users\fadeyemon\Desktop\Cours Data\ambassades_clean.csv"
 CHROMA_DIR = r"c:\Users\fadeyemon\Desktop\Cours Data\chroma_db"
@@ -32,9 +32,9 @@ embedding_fn = embedding_functions.SentenceTransformerEmbeddingFunction(
 )
 
 
-# ════════════════════════════════════════════════════════════
+# 
 # ÉTAPE 1 — NETTOYAGE
-# ════════════════════════════════════════════════════════════
+# 
 
 def nettoyer(texte: str) -> str:
     if not isinstance(texte, str) or not texte.strip():
@@ -120,9 +120,9 @@ def etape1_nettoyer():
     return df
 
 
-# ════════════════════════════════════════════════════════════
+# 
 # ÉTAPE 2 — CHUNKING
-# ════════════════════════════════════════════════════════════
+# 
 
 def chunker(texte: str) -> list:
     if not texte or len(texte) < 80:
@@ -187,9 +187,9 @@ def etape2_chunking(df: pd.DataFrame) -> list:
     return all_chunks
 
 
-# ════════════════════════════════════════════════════════════
+# 
 # ÉTAPE 3 — CHROMADB
-# ════════════════════════════════════════════════════════════
+# 
 
 def etape3_chromadb(chunks: list):
     print("\n" + "="*52)
@@ -240,9 +240,9 @@ def etape3_chromadb(chunks: list):
     return collection
 
 
-# ════════════════════════════════════════════════════════════
+# 
 # ÉTAPE 4 — TEST RECHERCHE
-# ════════════════════════════════════════════════════════════
+# 
 
 def etape4_test(collection):
     if not collection:
@@ -267,9 +267,9 @@ def etape4_test(collection):
             print(f"          \"{doc[:100]}...\"")
 
 
-# ════════════════════════════════════════════════════════════
+# 
 # MAIN
-# ════════════════════════════════════════════════════════════
+# 
 
 if __name__ == "__main__":
     print("\n" + "█"*52)
@@ -283,6 +283,6 @@ if __name__ == "__main__":
 
     print("\n" + "█"*52)
     if col:
-        print(f"  ✅ Pipeline terminé — {col.count()} chunks dans ChromaDB")
+        print(f"   Pipeline terminé — {col.count()} chunks dans ChromaDB")
         print("  → Lance maintenant : python rag_chain.py")
     print("█"*52)

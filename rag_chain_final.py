@@ -1,10 +1,10 @@
-# ============================================================
+# =
 # DiasporaConnect Togo — Chaîne RAG (compatible LangChain 1.x)
 # - Sans RetrievalQA (supprimé en LangChain 1.0)
 # - Imports tolérants : fonctionne en 1.x ET en 0.3
 # - Embedding : multilingual-e5-large (identique au pipeline)
 # pip install langchain-ollama langchain-chroma sentence-transformers
-# ============================================================
+# =
 
 from typing import List
 import chromadb
@@ -26,14 +26,14 @@ try:
 except ImportError:
     from langchain.embeddings.base import Embeddings          # très ancien
 
-# ── CHEMINS ───────────────────────────────────────────────────
+# ── CHEMINS 
 CHROMA_DIR      = r"c:\Users\fadeyemon\Desktop\Cours Data\chroma_db"
 COLLECTION_NAME = "ambassades_togo"
 OLLAMA_MODEL    = "mistral"
 EMBEDDING_MODEL = "intfloat/multilingual-e5-large"
 TOP_K           = 3
 
-# ── MÊME EMBEDDING QUE LE PIPELINE ───────────────────────────
+# ── MÊME EMBEDDING QUE LE PIPELINE 
 chroma_ef = embedding_functions.SentenceTransformerEmbeddingFunction(
     model_name=EMBEDDING_MODEL
 )
@@ -46,7 +46,7 @@ class ChromaSTEmbedding(Embeddings):
         return chroma_ef([text])[0]
 
 
-# ── PROMPT (simple chaîne, plus besoin de PromptTemplate) ────
+# ── PROMPT 
 PROMPT_TEMPLATE = """Tu es DiasporaConnect, l'assistant consulaire officiel du Ministère des Affaires Étrangères du Togo.
 Tu aides les citoyens togolais de la diaspora avec leurs démarches consulaires.
 
@@ -65,7 +65,7 @@ Question : {question}
 Réponse :"""
 
 
-# ── DIAGNOSTIC ────────────────────────────────────────────────
+# ── DIAGNOSTIC 
 def diagnostic_chroma():
     print("\n  Diagnostic ChromaDB...")
     try:
@@ -84,7 +84,7 @@ def diagnostic_chroma():
         return 0
 
 
-# ── INITIALISATION ────────────────────────────────────────────
+# ── INITIALISATION 
 def initialiser_rag():
     print("\n" + "="*52)
     print("  DiasporaConnect Togo — Initialisation RAG")
@@ -92,7 +92,7 @@ def initialiser_rag():
 
     nb_chunks = diagnostic_chroma()
     if nb_chunks == 0:
-        print("\n⚠ 0 chunks trouvés dans ChromaDB !")
+        print("\n 0 chunks trouvés dans ChromaDB !")
         print("  → Lance d'abord : python pipeline_v3.py")
         return None, None
 
@@ -107,21 +107,21 @@ def initialiser_rag():
         search_type="similarity",
         search_kwargs={"k": TOP_K},
     )
-    print("✓ ChromaDB connecté")
+    print(" ChromaDB connecté")
 
     print("→ Connexion Ollama/Mistral...")
     llm = Ollama(model=OLLAMA_MODEL, temperature=0.1, num_predict=512)
-    print(f"✓ Modèle '{OLLAMA_MODEL}' prêt")
-    print("✓ Chaîne RAG construite\n")
+    print(f" Modèle '{OLLAMA_MODEL}' prêt")
+    print(" Chaîne RAG construite\n")
     return retriever, llm
 
 
-# ── QUESTION ──────────────────────────────────────────────────
+# ── QUESTION 
 def poser_question(retriever, llm, question: str):
     print(f"\n{'─'*52}")
-    print(f"❓ {question}")
+    print(f" {question}")
     print(f"{'─'*52}")
-    print("⏳ Mistral réfléchit (30-60s la première fois)...")
+    print(" Mistral réfléchit (30-60s la première fois)...")
 
     # 1. Recherche des chunks pertinents
     docs = retriever.invoke(question)
@@ -132,8 +132,8 @@ def poser_question(retriever, llm, question: str):
     reponse = llm.invoke(prompt).strip()
 
     # 3. Affichage
-    print(f"\n🤖 DiasporaConnect :\n{reponse}")
-    print(f"\n📎 Sources :")
+    print(f"\n DiasporaConnect :\n{reponse}")
+    print(f"\n Sources :")
     for d in docs:
         m = d.metadata
         print(f"   • {m.get('pays','?')} | {m.get('categorie','?')}")
@@ -141,7 +141,7 @@ def poser_question(retriever, llm, question: str):
     return reponse
 
 
-# ── CHATBOT ───────────────────────────────────────────────────
+# ── CHATBOT 
 def chatbot(retriever, llm):
     print("\n" + "█"*52)
     print("  DiasporaConnect — Chatbot Consulaire")
@@ -159,12 +159,12 @@ def chatbot(retriever, llm):
         poser_question(retriever, llm, q)
 
 
-# ── MAIN ──────────────────────────────────────────────────────
+# ── MAIN 
 if __name__ == "__main__":
     retriever, llm = initialiser_rag()
 
     if retriever is None:
-        print("\n❌ Arrêt — relance pipeline_v3.py d'abord.")
+        print("\n Arrêt — relance pipeline_v3.py d'abord.")
     else:
         print("Mode :")
         print("  1 → Tests automatiques")

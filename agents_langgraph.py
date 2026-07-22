@@ -1,8 +1,8 @@
-# ============================================================
+# =
 # DiasporaConnect Togo — Phase 2 : Architecture Agentic AI
 # 7 agents spécialisés orchestrés par LangGraph
 # pip install langgraph langchain langchain-community
-# ============================================================
+# =
 
 from typing import TypedDict, Annotated, List, Optional
 from langgraph.graph import StateGraph, END
@@ -12,7 +12,7 @@ import chromadb
 import operator
 import re
 
-# ── IMPORTS TOLÉRANTS (LangChain 1.x, sinon 0.3) ─────────────
+# ── IMPORTS TOLÉRANTS (LangChain 1.x, sinon 0.3) 
 try:
     from langchain_ollama import OllamaLLM as Ollama
 except ImportError:
@@ -47,11 +47,11 @@ class ChromaDefaultEmbedding(Embeddings):
         return chroma_ef([text])[0]
 
 
-# ══════════════════════════════════════════════════════════════
+# 
 # ÉTAT PARTAGÉ ENTRE LES AGENTS
 # C'est le "tableau blanc" que tous les agents peuvent lire
 # et sur lequel ils écrivent leurs résultats
-# ══════════════════════════════════════════════════════════════
+# 
 class EtatDiaspora(TypedDict):
     # Entrée utilisateur
     question_originale : str           # question brute de l'utilisateur
@@ -78,9 +78,9 @@ class EtatDiaspora(TypedDict):
     etapes             : Annotated[List[str], operator.add]  # trace du workflow
 
 
-# ══════════════════════════════════════════════════════════════
+# 
 # INITIALISATION DES OUTILS PARTAGÉS
-# ══════════════════════════════════════════════════════════════
+# 
 def init_outils():
     llm = Ollama(model=OLLAMA_MODEL, temperature=0.1, num_predict=512)
 
@@ -97,10 +97,10 @@ def init_outils():
     return llm, retriever
 
 
-# ══════════════════════════════════════════════════════════════
+# 
 # AGENT 1 — SUPERVISEUR
 # Analyse la question et planifie le workflow
-# ══════════════════════════════════════════════════════════════
+# 
 def agent_superviseur(etat: EtatDiaspora) -> dict:
     print("\n[SUPERVISEUR] Analyse de la requête...")
 
@@ -138,10 +138,10 @@ def agent_superviseur(etat: EtatDiaspora) -> dict:
     }
 
 
-# ══════════════════════════════════════════════════════════════
+# 
 # AGENT 2 — LANGUE
 # Détecte la langue et traduit si nécessaire
-# ══════════════════════════════════════════════════════════════
+# 
 def agent_langue(etat: EtatDiaspora, llm) -> dict:
     print("\n[LANGUE] Détection de la langue...")
 
@@ -173,10 +173,10 @@ Traduction :"""
     }
 
 
-# ══════════════════════════════════════════════════════════════
+# 
 # AGENT 3 — RECHERCHE
 # Interroge ChromaDB pour récupérer les chunks pertinents
-# ══════════════════════════════════════════════════════════════
+# 
 def agent_recherche(etat: EtatDiaspora, retriever) -> dict:
     print("\n[RECHERCHE] Recherche dans ChromaDB...")
 
@@ -197,10 +197,10 @@ def agent_recherche(etat: EtatDiaspora, retriever) -> dict:
     }
 
 
-# ══════════════════════════════════════════════════════════════
+# 
 # AGENT 4 — SYNTHÈSE
 # Génère la réponse à partir des chunks récupérés
-# ══════════════════════════════════════════════════════════════
+# 
 def agent_synthese(etat: EtatDiaspora, llm) -> dict:
     print("\n[SYNTHÈSE] Génération de la réponse...")
 
@@ -229,10 +229,10 @@ Réponse :"""
     }
 
 
-# ══════════════════════════════════════════════════════════════
+# 
 # AGENT 5 — ÉCONOMIQUE
 # Enrichit la réponse pour les questions économiques
-# ══════════════════════════════════════════════════════════════
+# 
 def agent_economique(etat: EtatDiaspora, llm) -> dict:
     print("\n[ÉCONOMIQUE] Enrichissement économique...")
 
@@ -242,7 +242,7 @@ def agent_economique(etat: EtatDiaspora, llm) -> dict:
     # Informations statiques sur les transferts (à remplacer par API en prod)
     if any(m in question for m in ['transfert', 'envoyer', 'argent', 'wave', 'western union']):
         enrichissement = """
-💰 Informations sur les transferts de fonds vers le Togo :
+ Informations sur les transferts de fonds vers le Togo :
 • Wave : frais ~1%, délai immédiat, disponible en Afrique de l'Ouest
 • Western Union : frais variables (3-8%), délai 0-3 jours
 • Mobile Money (Togocel/Moov) : frais ~2%, délai immédiat
@@ -251,7 +251,7 @@ def agent_economique(etat: EtatDiaspora, llm) -> dict:
 
     elif any(m in question for m in ['investir', 'entreprise', 'apim']):
         enrichissement = """
-🏢 Investissement au Togo — Points clés :
+ Investissement au Togo — Points clés :
 • APIM (Agence de Promotion des Investissements) : guichet unique pour créer une entreprise
 • Délai de création d'entreprise : 24h via le guichet unique
 • Code des investissements : exonérations fiscales disponibles
@@ -259,7 +259,7 @@ def agent_economique(etat: EtatDiaspora, llm) -> dict:
 
     elif any(m in question for m in ['diplôme', 'reconnaissance', 'équivalence']):
         enrichissement = """
-🎓 Reconnaissance des diplômes togolais :
+ Reconnaissance des diplômes togolais :
 • France : procédure ENIC-NARIC France (www.ciep.fr)
 • Allemagne : Anabin database + KMK
 • Canada : WES (World Education Services)
@@ -278,28 +278,28 @@ def agent_economique(etat: EtatDiaspora, llm) -> dict:
     }
 
 
-# ══════════════════════════════════════════════════════════════
+# 
 # AGENT 6 — ALERTE
 # Gère les situations d'urgence
-# ══════════════════════════════════════════════════════════════
+# 
 def agent_alerte(etat: EtatDiaspora) -> dict:
-    print("\n[ALERTE] ⚠️ Situation d'urgence détectée !")
+    print("\n[ALERTE]  Situation d'urgence détectée !")
 
     message_urgence = """
-🆘 URGENCE CONSULAIRE — Contacts directs :
+ URGENCE CONSULAIRE — Contacts directs :
 
-📞 Numéros d'urgence MAE Togo :
+ Numéros d'urgence MAE Togo :
 • Permanence consulaire (24h/24) : +228 22 21 29 00
 • Assistance aux ressortissants : +228 90 00 00 00
 
-📋 Procédure d'urgence :
+ Procédure d'urgence :
 1. Contactez immédiatement l'ambassade la plus proche
 2. Si danger immédiat : appelez le 112 (Europe) ou 911 (USA)
 3. Signalez votre situation à la Direction des Togolais de l'Étranger
 4. Gardez une copie de vos documents dans un endroit sûr
 
-🏥 En cas d'urgence médicale : composez le numéro d'urgence local.
-⚖️ En cas d'arrestation : demandez à contacter l'ambassade togolaise.
+ En cas d'urgence médicale : composez le numéro d'urgence local.
+ En cas d'arrestation : demandez à contacter l'ambassade togolaise.
 """
 
     reponse_actuelle = etat.get("reponse_finale") or etat.get("reponse_brute", "")
@@ -315,10 +315,10 @@ def agent_alerte(etat: EtatDiaspora) -> dict:
     }
 
 
-# ══════════════════════════════════════════════════════════════
+# 
 # AGENT 7 — MÉMOIRE
 # Finalise et formate la réponse
-# ══════════════════════════════════════════════════════════════
+# 
 def agent_memoire(etat: EtatDiaspora) -> dict:
     print("\n[MÉMOIRE] Finalisation de la réponse...")
 
@@ -333,7 +333,7 @@ def agent_memoire(etat: EtatDiaspora) -> dict:
             if cle not in vus:
                 sources_uniques.append(cle)
                 vus.add(cle)
-        sources_txt = "\n".join(f"  📎 {s}" for s in sources_uniques)
+        sources_txt = "\n".join(f"   {s}" for s in sources_uniques)
         reponse_finale = reponse + f"\n\n---\n**Sources consultées :**\n{sources_txt}"
     else:
         reponse_finale = reponse
@@ -346,9 +346,9 @@ def agent_memoire(etat: EtatDiaspora) -> dict:
     }
 
 
-# ══════════════════════════════════════════════════════════════
+# 
 # CONSTRUCTION DU GRAPHE LANGGRAPH
-# ══════════════════════════════════════════════════════════════
+# 
 def construire_graphe():
     print("\n→ Construction du graphe LangGraph...")
 
@@ -410,9 +410,9 @@ def construire_graphe():
     return graphe.compile()
 
 
-# ══════════════════════════════════════════════════════════════
+# 
 # INTERFACE PRINCIPALE
-# ══════════════════════════════════════════════════════════════
+# 
 def chatbot_agentique():
     print("\n" + "█"*55)
     print("  DiasporaConnect Togo — Phase 2 : Agentic AI")
@@ -465,11 +465,11 @@ def chatbot_agentique():
         resultat = app.invoke(etat_initial)
 
         print(f"\n{'═'*55}")
-        print("🤖 DiasporaConnect (Phase 2 — Agentic AI) :")
+        print(" DiasporaConnect (Phase 2 — Agentic AI) :")
         print(f"{'═'*55}")
         print(resultat["reponse_finale"])
 
-        print(f"\n📊 Agents activés : {' → '.join(resultat['etapes'])}")
+        print(f"\n Agents activés : {' → '.join(resultat['etapes'])}")
 
 
 #
