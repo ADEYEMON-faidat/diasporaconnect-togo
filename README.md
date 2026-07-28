@@ -22,8 +22,7 @@ des ambassades togolaises.
 Le système est **souverain** (corpus, base vectorielle et LLM tournent en local, sans
 cloud) et **honnête** (quand une information manque, il le dit au lieu d'inventer).
 
-> Projet tuteuré — Master 1 IA & Big Data
-> Autrice : **ADEYEMON Faidat** · Encadrant : NADJAK Alex
+> Autrice : **ADEYEMON Faidat**
 
 ---
 
@@ -161,7 +160,3 @@ déploiement en ligne, extension de l'Éwé et du Kabiyè à la génération.
 
 Les informations fournies sont données **à titre indicatif**. Pour toute démarche
 officielle, vérifiez auprès de l'ambassade ou du consulat concerné.
-
----
-
-<div align="center"><i>Projet réalisé dans le cadre du Master 1 IA & Big Data.</i></div>
